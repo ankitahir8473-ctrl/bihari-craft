@@ -1,10 +1,10 @@
 
-// ==================================
-// BIHARI CRAFT - COMPLETE JAVASCRIPT
-// ==================================
+/* ==================================
+   BIHARI CRAFT - COMPLETE JAVASCRIPT
+================================== */
 
 
-// 1. HAMBURGER MENU
+/* 1. HAMBURGER MENU */
 
 const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.querySelector(".nav-links");
@@ -15,7 +15,6 @@ if (menuBtn && navLinks) {
     navLinks.classList.toggle("active");
   });
 
-  // Close menu after clicking a link
   const links = navLinks.querySelectorAll("a");
 
   links.forEach(function(link) {
@@ -27,12 +26,11 @@ if (menuBtn && navLinks) {
 }
 
 
-// 2. CLIENT INQUIRY FORM
+/* 2. CLIENT INQUIRY FORM - INSTAGRAM DM */
 
 const clientForm = document.getElementById("clientForm");
 
-// Replace with a guardian-approved business WhatsApp number
-const businessNumber = "+91 8863870488";
+const instagramURL = "https://ig.me/m/biharicraft";
 
 if (clientForm) {
 
@@ -40,7 +38,6 @@ if (clientForm) {
 
     event.preventDefault();
 
-    // Get form values
     const name = document.getElementById("clientName").value.trim();
 
     const phone = document.getElementById("clientPhone").value.trim();
@@ -52,30 +49,29 @@ if (clientForm) {
     const features = document.getElementById("features").value.trim();
 
 
-    // Check empty fields
+    // Validate form fields
+
     if (!name || !phone || !website || !budget || !features) {
+
       alert("Please fill all fields.");
       return;
+
     }
 
 
-    // Check mobile number format
+    // Validate mobile number
+
     if (!/^\d{10}$/.test(phone)) {
+
       alert("Please enter a valid 10-digit mobile number.");
       return;
+
     }
 
 
-    // Check approved business number
-    if (businessNumber === "+91 8863870488") {
-      alert("WhatsApp business number is not configured yet.");
-      return;
-    }
+    // Create inquiry message
 
-
-    // Create WhatsApp message
-    const message = `
-Hello BIHARI CRAFT!
+    const message = `Hello BIHARI CRAFT!
 
 New Website Inquiry
 
@@ -87,68 +83,109 @@ Website Type: ${website}
 
 Budget: ${budget}
 
-Requirements: ${features}
+Requirements:
+${features}
 
-Thank you!
-    `;
-
-
-    // Create WhatsApp URL
-    const whatsappURL =
-      "https://wa.me/" +
-      businessNumber +
-      "?text=" +
-      encodeURIComponent(message);
+Thank you!`;
 
 
-    // Open WhatsApp
-    window.open(whatsappURL, "_blank");
+    // Open Instagram DM
+
+    window.open(instagramURL, "_blank");
+
+
+    // Copy message for Instagram DM
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+
+      navigator.clipboard.writeText(message)
+
+        .then(function() {
+
+          alert("Instagram opened! Message copied. Paste it in DM and send.");
+
+        })
+
+        .catch(function() {
+
+          alert("Instagram opened! Please type your inquiry in DM.");
+
+        });
+
+    } else {
+
+      alert("Instagram opened! Please type your inquiry in DM.");
+
+    }
 
   });
 
 }
 
 
-// 3. CURRENT YEAR IN FOOTER
+/* 3. CURRENT YEAR IN FOOTER */
 
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
+
   yearElement.textContent = new Date().getFullYear();
+
 }
 
 
-// ==================================
-// JAVASCRIPT COMPLETED
-// BIHARI CRAFT
-// ==================================
-
-
-// SCROLL REVEAL ANIMATION
+/* 4. SCROLL REVEAL ANIMATION */
 
 const revealElements = document.querySelectorAll(
   ".service-card, .project-card, .about, .contact"
 );
 
 revealElements.forEach(function(element) {
+
   element.classList.add("reveal");
+
 });
 
-const observer = new IntersectionObserver(function(entries) {
 
-  entries.forEach(function(entry) {
+if ("IntersectionObserver" in window) {
 
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
-    }
+  const observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("show");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+
+  revealElements.forEach(function(element) {
+
+    observer.observe(element);
 
   });
 
-}, {
-  threshold: 0.15
-});
+} else {
 
-revealElements.forEach(function(element) {
-  observer.observe(element);
-});
+  revealElements.forEach(function(element) {
+
+    element.classList.add("show");
+
+  });
+
+}
+
+
+/* ==================================
+   BIHARI CRAFT JAVASCRIPT COMPLETED
+================================== */
+
